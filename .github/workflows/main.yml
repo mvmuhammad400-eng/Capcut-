@@ -31,14 +31,13 @@ jobs:
           cd "$WORKDIR"
 
           if [ ! -f "build.gradle.kts" ]; then
-            cat <<'EOF' > build.gradle.kts
-plugins {
-    id("com.android.application") version "8.7.3" apply false
-    id("org.jetbrains.kotlin.android") version "2.0.21" apply false
-    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.0.21" apply false
-}
-EOF
+            printf '%s\n' \
+              'plugins {' \
+              '    id("com.android.application") version "8.7.3" apply false' \
+              '    id("org.jetbrains.kotlin.android") version "2.0.21" apply false' \
+              '    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false' \
+              '    id("org.jetbrains.kotlin.plugin.serialization") version "2.0.21" apply false' \
+              '}' > build.gradle.kts
           fi
 
           if [ -f "./gradlew" ] && [ -f "gradle/wrapper/gradle-wrapper.jar" ]; then
